@@ -1,42 +1,30 @@
-﻿# TaskManagerAPI - Test Technique
+﻿# TaskManager API - Test Technique Cyberjet
 
-Ce projet est une API REST développée en **ASP.NET Core 8** pour la gestion de tâches (To-Do List). Elle met en œuvre les bonnes pratiques de développement : séparation des responsabilités via DTOs, persistance des données avec Entity Framework Core et tests unitaires.
+Ce projet est une API REST développée en **ASP.NET Core 8** pour la gestion de tâches (To-Do List). L'architecture a été pensée pour être robuste, testable et conforme aux standards professionnels .NET.
 
-## 🚀 Fonctionnalités
-- **CRUD Complet** : Création, lecture, modification et suppression de tâches.
-- **Gestion des Priorités** : Système d'urgence (Low, Medium, High) géré par Enum.
-- **Filtrage Intelligent** : Possibilité de filtrer les tâches par statut.
-- **Architecture Propre** : Utilisation de DTOs  pour découpler la base de données de l'interface API.
-- **Documentation Interactive** : Swagger intégré pour tester les points de terminaison facilement.
+## 🚀 Fonctionnalités implémentées
+- **CRUD complet** : Création, lecture, modification et suppression de tâches.
+- **Filtre par statut** : Endpoint dédié pour filtrer les tâches (terminées ou en cours).
+- **Validation des données** : Utilisation des Data Annotations pour garantir l'intégrité des entrées.
+- **Gestion des Priorités** : Système d'urgence géré par Enums (Low, Medium, High).
 
-## 🛠️ Installation et Configuration
+## 🏗️ Architecture et Bonnes Pratiques
+- **Injection de Dépendances (DI)** : Utilisation du moteur natif de .NET pour injecter les services (`ITaskService`) dans les contrôleurs. Cela permet un découplage fort et facilite la maintenance.
+- **Modèle DTO (Data Transfer Objects)** : Utilisation de DTOs pour isoler la couche de persistance de la couche de présentation.
+- **Architecture Propre** : Séparation nette entre les contrôleurs, la logique métier (Services) et l'accès aux données (EF Core).
 
-### 1. Prérequis
-- **Visual Studio 2022** (ou VS Code avec le SDK .NET).
-- **SQL Server** (Instance LocalDB ou Express).
+## 🗄️ Base de données (SQL Server)
+Conformément au challenge, la persistance est gérée via SQL Server :
+- **Script SQL** : Un script de création complet avec historique des migrations est disponible dans le dossier `/Scripts/init_db.sql`.
+- **Automatisation** : L'application utilise `EnsureCreated()` au démarrage pour initialiser la base et injecter un jeu de données de test (Seed Data) automatiquement.
+- **Configuration** : La chaîne de connexion pointe par défaut vers **(localdb)\MSSQLLocalDB** (configuré dans `appsettings.json`).
 
-### 2. Base de données
-Le projet utilise **Entity Framework Core**. Pour initialiser la base de données, vous avez deux options :
+## 🧪 Tests Unitaires (Bonus)
+Le projet inclut une suite de tests unitaires pour valider les règles métier :
+- **Frameworks** : xUnit & Moq.
+- **Exécution** : Via l'Explorateur de tests de Visual Studio ou la commande `dotnet test`.
 
-#### Option A : Via Entity Framework
-Ouvrez la **Console du Gestionnaire de package** dans Visual Studio et exécutez la commande suivante pour appliquer les migrations :
-
-PM> Update-Database
-
-#### Option B : Via Script SQL Manuel
-Le script se trouve dans le dossier Scripts. Exécutez-le dans votre instance SQL Server pour créer la base de données et les tables nécessaires.
-
-Au premier lancement, l'application initialise automatiquement la base avec un jeu de données de test (le projet "Choucroute du week-end").
-Cela vous permet de tester immédiatement les fonctionnalités de filtrage et d'affichage sans saisie manuelle
-
-### 3. Lancement
-Configurez la chaîne de connexion dans le fichier appsettings.json si nécessaire.
-
-Appuyez sur F5 dans Visual Studio pour lancer l'API.
-
-L'interface Swagger s'ouvrira automatiquement pour tester les endpoints.
-
-## 🧪 Tests Unitaires
-La solution inclut un projet de tests utilisant xUnit et Moq.
-
-Pour exécuter les tests : Utilisez l'Explorateur de tests de Visual Studio ou lancez la commande dotnet test à la racine de la solution.
+## 🛠️ Lancement du projet
+1. Ouvrir **TaskManagerAPI.sln** avec Visual Studio 2022.
+2. Appuyer sur **F5**.
+3. L'interface **Swagger** s'ouvre automatiquement pour tester les endpoints.

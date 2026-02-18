@@ -18,7 +18,7 @@ public static class DbInitializer
     {
         Title = "Achat du chou",
         Description = "Aller chez le charcutier pour prendre du chou d'Alsace fermenté au sel.",
-        Status = TaskStatus.Todo,
+        Status = TaskStatus.InProgress,
         Urgency = Urgency.High,
         CreatedAt = DateTime.Parse("2026-02-18 11:30:00")
     },
