@@ -1,4 +1,4 @@
-﻿# TaskManager API - Test Technique Cyberjet
+﻿# TaskManager API - Test Technique
 
 Ce projet est une API REST développée en **ASP.NET Core 8** pour la gestion de tâches (To-Do List). L'architecture a été pensée pour être robuste, testable et conforme aux standards professionnels .NET.
 
